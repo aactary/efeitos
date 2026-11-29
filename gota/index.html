@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gota d'água · Canvas 2D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; }
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #EFEAE1;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      color: #1F2326;
+      font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    /* Fundo animado ocupando a janela atrás do conteúdo da página */
+    #agua {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      display: block;
+      touch-action: none;
+    }
+
+    .pagina {
+      display: none;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      padding: clamp(32px, 7vw, 96px);
+      pointer-events: none;
+    }
+
+    body.com-pagina .pagina {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: clamp(72px, 14vh, 180px);
+    }
+
+    .cartao {
+      max-width: 600px;
+      padding: clamp(24px, 3.6vw, 44px);
+      background: rgba(239, 234, 225, 0.78);
+      border: 1px solid rgba(60, 90, 94, 0.22);
+      border-radius: 14px;
+      pointer-events: auto;
+    }
+
+    .etiqueta {
+      margin: 0 0 14px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #3C5A5E;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-size: clamp(38px, 5.4vw, 64px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: #1F2326;
+    }
+
+    p {
+      margin: 0 0 28px;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.55;
+      color: #5E5A53;
+    }
+
+    .botao {
+      display: inline-flex;
+      align-items: center;
+      padding: 14px 26px;
+      border: 0;
+      border-radius: 10px;
+      background: #8A5F2E;
+      color: #EFEAE1;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .botao:hover { background: #734E24; }
+  </style>
+</head>
+<body>
+  <canvas id="agua" aria-hidden="true"></canvas>
+
+  <main class="pagina">
+    <section class="cartao">
+      <div class="etiqueta">Canvas 2D · sem bibliotecas</div>
+      <h1>Fundo animado com JavaScript</h1>
+      <p>
+        Água rasa simulada em tempo real sobre areia e pedrinhas.
+        Cada ponto guarda só sua altura atual e anterior — o resto é luz.
+      </p>
+      <button class="botao" id="btn-gota" type="button">Soltar uma gota</button>
+    </section>
+  </main>
+
+  <script src="./agua.js"></script>
+</body>
+</html>
